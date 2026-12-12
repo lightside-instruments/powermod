@@ -1,3 +1,11 @@
+powermod-tps54202 (3.1) trixie; urgency=medium
+
+  * Replaced the incorrect 100 pF part for C2 and C3 with the specified 100 nF part
+  * Updated C6 to the specified 75 pF part
+  * Updated manufacturer specific BOM and placement files
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Sat, 12 Dec 2026 22:07:05 +0100
+
 powermod-tps54202 (3.0-1) trixie; urgency=medium
 
   * Updated to KiCAD 9
