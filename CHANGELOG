@@ -1,3 +1,10 @@
+powermod-tps54202-5v-3v (3.1) trixie; urgency=medium
+
+  * Configured for regulated 5 V input and nominal 3.3 V output
+  * Updated R3 to 22.1 kOhm, R4 to 249 kOhm and C6 to 56 pF
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Sat, 12 Dec 2026 22:37:20 +0100
+
 powermod-tps54202 (3.1) trixie; urgency=medium
 
   * Replaced the incorrect 100 pF part for C2 and C3 with the specified 100 nF part
