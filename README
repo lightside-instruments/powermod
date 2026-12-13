@@ -1,28 +1,34 @@
-powermod-tps54202 is a 5 V to 3.3 V DC-DC regulator board
-developed by Lightside Instruments AS.
+powermod-inv-tps61178-5v-18v is a general-purpose 5 V to 18 V DC-DC
+boost regulator developed by Lightside Instruments AS.
 
-The project includes schematic and PCB
-design files for KiCAD.
+The project includes schematic and PCB design files for KiCad 9
+and is published under the TAPR Open Hardware License.
 
-The project is published by Lightside Instruments AS
-under TAPR Open Hardware License. Read the LICENSE file
-for details.
+The board uses the original 27 x 18 mm powermod outline and bottom
+connector positions. V1 is the regulated 5 V input, V0 is the nominal
+18 V output, and GND is common.
 
+Q1 provides forward load disconnect during startup. Its body diode
+allows current back from an externally driven output, so leave any
+external source on V0 disconnected while the module is fitted. The
+prototype assumes 100 uF of host-side capacitance on V0.
 
-For 3.3 V output, calculate R3 using the TPS54202 feedback equation
-(TI SLVSD26, section 6.3.8).
+The TPS61178 switches at approximately 1 MHz with a 2.2 uH inductor.
+The 1.13 MOhm / 80.6 kOhm feedback divider sets 17.99 V nominal in PWM.
+Release 0.1 is a prototype targeting 0.5 A continuous at 18 V. At
+4.75 V input and 85% assumed efficiency, it draws about 2.23 A in
+addition to other loads on the 5 V rail.
 
-vout = 3.3;
-vfb = 0.596;
-r1 = 49.9;
-r2 = 100e3;
-r3 = (r1 + r2) / (vout / vfb - 1)  % Use 22.1 kOhm
+The output shunt turns on at about 18.81 V and releases at about
+18.67 V. It absorbs about 96 mA (1.8 W) at turn-on. On the bench,
+verify startup with the actual output capacitance, load stability,
+temperature, and any overshoot from returned energy against the
+TPS61178's 20 V operating limit.
 
-==Calculating the EN pin resistor pair==
-MATLAB/Octave example for the TPS54202 (TI SLVSD26, section 6.3.5).
+U1 and Q1 use maximum-body envelope models in the 3D exports.
 
-vin_en = 4.15;  % External enable target, below the 4.5 V operating minimum
-ven = 1.28;     % Maximum rising EN threshold
-ip = 0.7e-6;    % Typical EN pull-up current
-r5 = 105e3;
-r4 = (vin_en - ven) / (ven / r5 - ip)  % Use 249 kOhm
+TPS61178 datasheet
+https://www.ti.com/lit/ds/symlink/tps61178.pdf
+
+TI load-disconnect application note
+https://www.ti.com/lit/an/slva940a/slva940a.pdf

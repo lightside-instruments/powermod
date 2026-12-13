@@ -1,3 +1,13 @@
+powermod-inv-tps61178-5v-18v (0.1) trixie; urgency=medium
+
+  * Added a TPS61178 inverse powermod with regulated 5 V input on V1
+    and nominal 18 V output on V0
+  * Retained the 27 x 18 mm powermod outline and connector positions
+  * Added load disconnect and an output shunt
+  * Has to be tested.
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Sun, 13 Dec 2026 00:59:27 +0100
+
 powermod-tps54202-5v-3v (3.1) trixie; urgency=medium
 
   * Configured for regulated 5 V input and nominal 3.3 V output
